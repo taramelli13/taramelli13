@@ -1,38 +1,64 @@
 # Ygor Taramelli
 
-**Nutricionista em Araçatuba/SP. Escrevo o software que uso no consultório.**
+Sou nutricionista e comecei a programar por um motivo bem prático: **os softwares que eu
+usava no trabalho nunca resolviam tudo o que eu precisava.**
 
-Não escolhi esses problemas num catálogo de projetos: eu os tinha. O paciente termina a
-consulta, sai e some; três meses depois desistiu do acompanhamento e eu só percebo pela
-agenda vazia. Isso não é um exercício de portfólio — é a minha segunda-feira. O usuário
-dos sistemas abaixo sou eu, e é por isso que eles precisam funcionar de verdade.
+Durante bastante tempo mantive várias assinaturas ao mesmo tempo, alternando entre
+sistemas diferentes para acompanhar pacientes, consultas, treinos e outras partes da
+rotina. Acompanho a evolução das IAs há muito tempo, e em algum momento me pareceu mais
+interessante aprender a construir algumas dessas soluções do que continuar esperando pela
+ferramenta ideal. Foi assim que entrei em programação.
 
-Escrevo em TypeScript e Python. Gosto de deixar a regra de negócio explícita e testada
-antes de existir interface, e de não instalar dependência para resolver o que trinta
-linhas resolvem.
+Hoje os problemas que conheço da prática são o meu ponto de partida. Alguns dos projetos
+abaixo são usados por mim e pelos meus pacientes, o que me deixa acompanhar o ciclo
+inteiro: construir, colocar no ar, receber feedback, encontrar problemas e continuar
+melhorando.
 
 ---
+
+## O que estou construindo agora
+
+### Sistema de acompanhamento nutricional — repositório privado
+
+Meu projeto mais recente nasceu da mesma ideia que me fez começar a programar: diminuir a
+quantidade de ferramentas necessárias para acompanhar um paciente. A aplicação centraliza
+plano alimentar, registro de refeições, adesão e evolução num lugar só.
+
+A parte que mais me interessa é a IA integrada ao app, pensada para o momento social.
+O paciente está num restaurante e o que ele planejou comer não está no cardápio: em vez de
+sair da dieta ou abrir mão do jantar, ele troca pelo que tem ali mantendo as mesmas
+calorias e macros. O objetivo é tirar a culpa e a privação da conta — que é o que faz
+paciente abandonar acompanhamento.
+
+No backend, Java 21 com Spring Boot e PostgreSQL, migrations em Flyway e testes de
+integração rodando contra um Postgres real via Testcontainers. As entidades de persistência
+são separadas do domínio, e 15 regras de ArchUnit quebram o build se alguém atravessar
+essa fronteira: a arquitetura é verificada pelo CI, não confiada à boa vontade de quem
+escreve. As decisões que não são óbvias ficam registradas em ADRs, com o custo assumido.
+
+A base atual tem **179 testes unitários e 49 de integração**.
+
+O repositório fica fechado enquanto o projeto lida com dado real de paciente. Posso mostrar
+o código numa conversa.
+
+`Java` · `Spring Boot` · `PostgreSQL` · `Flyway` · `Testcontainers` · `Docker`
 
 ## Em produção
 
 ### [retorno-recall](https://github.com/taramelli13/retorno-recall) — no ar, cerca de 30 pacientes ativos
 
-Toda manhã, uma lista curta e confiável de quem precisa remarcar consulta. A regra de
-negócio mora em SQL e é testada contra Postgres real, porque uma lista que erra uma vez
-deixa de ser usada. Autenticação própria com token assinado (HMAC-SHA256), migrations
-versionadas e resumo diário por cron.
+Criei para resolver uma tarefa da minha rotina: descobrir quais pacientes estavam próximos
+do período de retorno e precisavam ser contatados. Hoje o sistema faz isso sozinho, toda
+manhã, e é o que eu abro às 8h.
+
+A regra de negócio mora em SQL e é testada contra Postgres real, porque uma lista que erra
+uma vez deixa de ser usada. Foi também o primeiro projeto em que lidei com o que aparece
+quando o software deixa de ser exercício: autenticação, migrations, tarefas agendadas,
+deploy e testes.
 
 `Next.js 16` · `TypeScript` · `PostgreSQL` · `Prisma` · `Vitest` · `Vercel`
 
 ## Em desenvolvimento
-
-### [intervalo](https://github.com/taramelli13/intervalo)
-
-Mudança de comportamento alimentar entre uma consulta e outra — a parte do trabalho que
-não cabe nos 50 minutos do consultório. Protocolo clínico versionado, seed executável e
-escores calculados por TRI. Políticas de acesso por linha no banco, porque é dado de saúde.
-
-`TypeScript` · `Supabase` · `PostgreSQL` · `RLS` · `GitHub Actions` · `Vitest`
 
 ### [hipertrofia-ai](https://github.com/taramelli13/hipertrofia-ai)
 
@@ -40,18 +66,21 @@ Assistente de treino que responde citando a fonte científica de cada afirmaçã
 busca vetorial local — sem citação verificável, um assistente de saúde é um gerador de
 palpite confiante.
 
+Construí para aprender RAG na prática. A ideia é montar uma base de conhecimento de
+nutrição e integrá-lo ao app principal, para os pacientes tirarem dúvidas.
+
 `Next.js` · `TypeScript` · `RAG` · `busca vetorial` · `Claude`
 
 ## Dados e modelos
 
 Antes de construir produto eu passei um tempo em modelagem, e ainda uso isso.
 
-| Projeto | O que é | Ferramenta |
-|---|---|---|
-| [favorita-forecasting](https://github.com/taramelli13/favorita-forecasting) | Previsão de vendas diárias, 90 features, NWRMSLE 0.5236 | LightGBM + XGBoost |
-| [datarisk-credit-scoring](https://github.com/taramelli13/datarisk-credit-scoring) | Probabilidade de default com validação temporal | LightGBM |
-| [solinfitec-solix-disease-detection](https://github.com/taramelli13/solinfitec-solix-disease-detection) | Doenças em lavoura, detecção multimodal | Swin + Temporal Transformer |
-| [customer-segmentation-rfm](https://github.com/taramelli13/customer-segmentation-rfm) | Segmentação RFM sobre o UCI Online Retail | KMeans |
+| Projeto                                                                                                | O que é                                                  | Ferramenta                  |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------------------- |
+| [favorita-forecasting](https://github.com/taramelli13/favorita-forecasting)                             | Previsão de vendas diárias, 90 features, NWRMSLE 0.5236 | LightGBM + XGBoost          |
+| [datarisk-credit-scoring](https://github.com/taramelli13/datarisk-credit-scoring)                       | Probabilidade de default com validação temporal         | LightGBM                    |
+| [solinfitec-solix-disease-detection](https://github.com/taramelli13/solinfitec-solix-disease-detection) | Doenças em lavoura, detecção multimodal                | Swin + Temporal Transformer |
+| [customer-segmentation-rfm](https://github.com/taramelli13/customer-segmentation-rfm)                   | Segmentação RFM sobre o UCI Online Retail               | KMeans                      |
 
 Todos usam dado público ou sintético. São estudos, não trabalho de cliente.
 
@@ -59,15 +88,15 @@ Todos usam dado público ou sintético. São estudos, não trabalho de cliente.
 
 ## Stack
 
-- **Dia a dia** — TypeScript · Next.js (App Router, Server Components) · PostgreSQL · Prisma · Tailwind · Vitest · Vercel
-- **Dados** — Python · pandas · scikit-learn · LightGBM · XGBoost · PyTorch
-- **Também** — Git · SQL · Supabase · GitHub Actions
+- **Backend** — Java 21 · Spring Boot · Spring Security (JWT, BCrypt) · JPA/Hibernate · PostgreSQL · Flyway
+- **Web** — TypeScript · Next.js (App Router, Server Components) · React · Prisma · Tailwind · shadcn/ui
+- **Testes** — JUnit 5 · AssertJ · ArchUnit · Testcontainers · Vitest · Testing Library
+- **Dados e modelagem** — Python · pandas · scikit-learn · LightGBM · XGBoost · PyTorch
+- **Infraestrutura** — Docker · GitHub Actions · Vercel · Supabase
 
 ## Formação
 
-- **MBA em Data Science e Analytics** — USP/ESALQ · 2025–2027
-- **Tecnólogo em Big Data e Inteligência Analítica** — PUCPR · 2024–2026
-- **Nutrição** — a razão de os problemas acima serem reais
+- **Análise e Desenvolvimento de Sistemas** — PUCPR · 2025–2028
 
 ---
 
