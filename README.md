@@ -27,7 +27,7 @@ plano alimentar, registro de refeições, adesão e evolução num lugar só.
 A parte que mais me interessa é a IA integrada ao app, pensada para o momento social.
 O paciente está num restaurante e o que ele planejou comer não está no cardápio: em vez de
 sair da dieta ou abrir mão do jantar, ele troca pelo que tem ali mantendo as mesmas
-calorias e macros. O objetivo é tirar a culpa e a privação da conta — que é o que faz
+calorias e macros. O objetivo é tirar a culpa e a privação da conta, que é o que faz
 paciente abandonar acompanhamento.
 
 No backend, Java 21 com Spring Boot e PostgreSQL, migrations em Flyway e testes de
